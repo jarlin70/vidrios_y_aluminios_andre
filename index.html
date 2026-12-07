@@ -1823,18 +1823,18 @@
                     <div class="contact-form">
                         <h3 style="margin-bottom: 20px; color: var(--primary);">Envíanos un mensaje</h3>
                         <p style="margin-bottom: 20px;">Lunes a sábado de 6:00 a. m. a 11:59 p. m. (hora de Perú).</p>
-                        <form id="contactForm">
+                        <form id="contactForm" novalidate>
+                            <p style="margin-bottom: 12px;">Puedes abrir WhatsApp directamente o añadir detalles para tu cotización.</p>
                             <div class="form-row">
-                                <input type="text" name="nombre" class="form-control" aria-label="Nombre completo" placeholder="Nombre completo" required>
+                                <input type="text" name="nombre" autocomplete="name" class="form-control" aria-label="Nombre completo" placeholder="Nombre completo">
                             </div>
                             <div class="form-row">
-                                <input type="email" name="correo" class="form-control" aria-label="Correo electrónico" placeholder="Correo electrónico" required>
-                                <input type="tel" name="celular" class="form-control" aria-label="Celular" placeholder="Celular" required>
+                                <input type="email" name="correo" autocomplete="email" class="form-control" aria-label="Correo electrónico" placeholder="Correo electrónico">
+                                <input type="tel" name="celular" autocomplete="tel" class="form-control" aria-label="Celular" placeholder="Celular">
                             </div>
                             <div class="form-row">
                                 <textarea name="proyecto" class="form-control" rows="5" aria-label="Detalles del proyecto"
-                                    placeholder="Detalles de tu proyecto..."
-                                    required></textarea>
+                                    placeholder="Detalles de tu proyecto..."></textarea>
                             </div>
                             <button type="submit" class="btn btn-primary" style="width: 100%;">CONTINUAR EN WHATSAPP</button>
                         </form>
@@ -2306,14 +2306,14 @@
             document.getElementById('contactForm').addEventListener('submit', (event) => {
                 event.preventDefault();
                 const form = new FormData(event.currentTarget);
-                const message = [
-                    'Hola, Andre SAC. Quisiera solicitar una cotización.',
-                    `Nombre: ${form.get('nombre')}`,
-                    `Correo: ${form.get('correo')}`,
-                    `Celular: ${form.get('celular')}`,
-                    `Proyecto: ${form.get('proyecto')}`,
-                ].join('\n');
-                window.open(`https://wa.me/51922548056?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+                const labels = { nombre: 'Nombre', correo: 'Correo', celular: 'Celular', proyecto: 'Proyecto' };
+                const details = [];
+                for (const [key, value] of form) {
+                    if (value.trim()) details.push(labels[key] + ': ' + value.trim());
+                }
+                const chat = 'https://wa.me/51922548056';
+                const message = ['Hola, Andre SAC. Quisiera solicitar una cotización.', ...details].join('\n');
+                window.location.assign(details.length ? chat + '?text=' + encodeURIComponent(message) : chat);
             });
         });
     </script>
