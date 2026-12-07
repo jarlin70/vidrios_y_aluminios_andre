@@ -1511,7 +1511,17 @@
             }
         }
     </style>
-</head>
+<style>
+#inicio .hero-section{height:clamp(380px,48vh,510px)}
+#inicio .slider-arrow{bottom:16px;right:16px}
+.andre-obras{padding-block:36px 48px}
+.andre-obras h2{color:var(--primary);margin-bottom:18px}
+.andre-muestras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.andre-muestras video{width:100%;max-height:540px;align-self:start;background:#151515}
+.andre-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.andre-fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+@media(max-width:700px){.andre-muestras{grid-template-columns:1fr}.andre-muestras video{max-height:360px}.andre-obras{padding-block:24px}}
+</style></head>
 
 <body>
 
@@ -1565,7 +1575,7 @@
         <section id="inicio" class="page-section fade-in">
             <div class="hero-section">
                 <div class="hero-slide active"
-                    style="background-image: url('mampara_local_comercial.jpg');">
+                    style="background-image: url('trabajos/foto-9.jpg');">
                     <div class="container">
                         <div class="hero-content">
                             <span class="hero-subtitle">TRUJILLO - PERÚ</span>
@@ -1601,6 +1611,20 @@
                     <button class="arrow-btn" id="nextSlide" aria-label="Imagen siguiente"><i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
+        <div class="andre-obras container" aria-labelledby="titulo-obras">
+<h2 id="titulo-obras">Nuestros trabajos en vidrio y aluminio</h2>
+<div class="andre-muestras">
+<video controls playsinline preload="metadata" poster="trabajos/foto-9.jpg" aria-label="Video de nuestros trabajos" src="trabajos/instalacion.mp4"></video>
+<div class="andre-fotos"><a href="trabajos/foto-1.jpg"><img src="trabajos/foto-1.jpg" alt="Ver fotografía 1 del trabajo realizado" loading="lazy"></a>
+<a href="trabajos/foto-2.jpg"><img src="trabajos/foto-2.jpg" alt="Ver fotografía 2 del trabajo realizado" loading="lazy"></a>
+<a href="trabajos/foto-3.jpg"><img src="trabajos/foto-3.jpg" alt="Ver fotografía 3 del trabajo realizado" loading="lazy"></a>
+<a href="trabajos/foto-4.jpg"><img src="trabajos/foto-4.jpg" alt="Ver fotografía 4 del trabajo realizado" loading="lazy"></a>
+<a href="trabajos/foto-5.jpg"><img src="trabajos/foto-5.jpg" alt="Ver fotografía 5 del trabajo realizado" loading="lazy"></a>
+<a href="trabajos/foto-6.jpg"><img src="trabajos/foto-6.jpg" alt="Ver fotografía 6 del trabajo realizado" loading="lazy"></a>
+<a href="trabajos/foto-7.jpg"><img src="trabajos/foto-7.jpg" alt="Ver fotografía 7 del trabajo realizado" loading="lazy"></a>
+<a href="trabajos/foto-8.jpg"><img src="trabajos/foto-8.jpg" alt="Ver fotografía 8 del trabajo realizado" loading="lazy"></a>
+<a href="trabajos/foto-9.jpg"><img src="trabajos/foto-9.jpg" alt="Ver fotografía 9 del trabajo realizado" loading="lazy"></a></div>
+</div></div>
         </section>
 
         <section id="servicios" class="services-section page-section section-hidden fade-in">
