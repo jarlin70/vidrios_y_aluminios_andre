@@ -1268,12 +1268,6 @@
             transform: translateY(-3px);
         }
 
-        .footer-bottom {
-            background: #060a10;
-            padding: 25px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
         /* =========================================
            MODAL SPA & EXTRAS
            ========================================= */
@@ -1539,13 +1533,10 @@
         <div class="container d-flex justify-between">
             <div class="top-info">
                 <span><i class="fas fa-envelope"></i> ventas@andresac.com</span>
-                <span><i class="fas fa-phone"></i> +51 925 209 799</span>
+                <span><a href="tel:+51922548056"><i class="fas fa-phone"></i> +51 922 548 056</a></span>
             </div>
             <div class="top-social">
                 <span>Atención: Lun-Sáb 8am - 6pm</span>
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-tiktok"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
     </div>
@@ -1818,7 +1809,7 @@
                         </summary>
                         <div class="faq-answer">
                             Sí, contamos con un servicio de emergencia para el reemplazo de vidrios rotos en mamparas o
-                            ventanas. Puede contactarnos al 925 209 799 para atención inmediata en Trujillo y La
+                            ventanas. Puede contactarnos al 922 548 056 para atención inmediata en Trujillo y La
                             Libertad.
                         </div>
                     </details>
@@ -1854,17 +1845,18 @@
                         <h3 style="margin-bottom: 20px; color: var(--primary);">Envíanos un mensaje</h3>
                         <form id="contactForm">
                             <div class="form-row">
-                                <input type="text" class="form-control" placeholder="Nombre Completo" required>
+                                <input type="text" name="nombre" class="form-control" aria-label="Nombre completo" placeholder="Nombre completo" required>
                             </div>
                             <div class="form-row">
-                                <input type="email" class="form-control" placeholder="Email" required>
-                                <input type="tel" class="form-control" placeholder="Celular" required>
+                                <input type="email" name="correo" class="form-control" aria-label="Correo electrónico" placeholder="Correo electrónico" required>
+                                <input type="tel" name="celular" class="form-control" aria-label="Celular" placeholder="Celular" required>
                             </div>
                             <div class="form-row">
-                                <textarea class="form-control" rows="5" placeholder="Detalles de su proyecto..."
+                                <textarea name="proyecto" class="form-control" rows="5" aria-label="Detalles del proyecto"
+                                    placeholder="Detalles de tu proyecto..."
                                     required></textarea>
                             </div>
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">ENVIAR SOLICITUD</button>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">CONTINUAR EN WHATSAPP</button>
                         </form>
                     </div>
                     <div class="contact-map">
@@ -1878,25 +1870,20 @@
 
     </div>
 
-    <footer class="footer">
+    <footer class="footer" id="homeFooter">
         <div class="container footer-content">
             <div class="footer-widget">
                 <h3 style="color: #fff; font-size: 24px; margin-bottom: 20px;">ANDRE SAC</h3>
                 <p style="margin-bottom: 20px; line-height: 1.8;">Soluciones modernas en vidrio y aluminio para hogares
                     y empresas en Trujillo y La Libertad. Calidad y garantía asegurada.</p>
-                <div style="font-size: 20px;">
-                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
-                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
-                </div>
             </div>
             <div class="footer-widget">
                 <h3>Servicios</h3>
                 <ul class="f-links">
-                    <li><a href="#" class="nav-link-trigger" data-target="#mamparas">Mamparas de Vidrio</a></li>
-                    <li><a href="#" class="nav-link-trigger" data-target="#ventanas">Ventanas System</a></li>
-                    <li><a href="#" class="nav-link-trigger" data-target="#puertas">Puertas de Ducha</a></li>
-                    <li><a href="#" class="nav-link-trigger" data-target="#proyectos">Barandas</a></li>
+                    <li><a href="#servicios" class="nav-link-trigger" data-service-filter="mamparas">Mamparas de Vidrio</a></li>
+                    <li><a href="#servicios" class="nav-link-trigger" data-service-filter="ventanas">Ventanas System</a></li>
+                    <li><a href="#servicios" class="nav-link-trigger" data-service-filter="puertas">Puertas de Ducha</a></li>
+                    <li><a href="#proyectos" class="nav-link-trigger">Barandas</a></li>
                 </ul>
             </div>
             <div class="footer-widget">
@@ -1913,14 +1900,9 @@
                 <h3>Contacto</h3>
                 <ul class="f-links">
                     <li><i class="fas fa-map-marker-alt"></i> Trujillo, La Libertad</li>
-                    <li><i class="fas fa-phone"></i> +51 925 209 799</li>
+                    <li><a href="tel:+51922548056"><i class="fas fa-phone"></i> +51 922 548 056</a></li>
                     <li><i class="fas fa-envelope"></i> ventas@andresac.com</li>
                 </ul>
-            </div>
-        </div>
-        <div class="footer-bottom text-center">
-            <div class="container">
-                <p>© 2025 Vidrios y Aluminios Andre SAC. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
@@ -1949,7 +1931,7 @@
                 <div class="m-sidebar">
                     <h4 style="color: var(--primary);">¿Te interesa?</h4>
                     <p style="font-size: 13px; margin-bottom: 20px;">Solicita cotización por WhatsApp.</p>
-                    <a href="https://wa.me/51925209799" target="_blank" class="btn btn-primary"
+                    <a href="https://wa.me/51922548056" target="_blank" rel="noopener" class="btn btn-primary"
                         style="width: 100%; text-align: center;"><i class="fab fa-whatsapp"></i> COTIZAR</a>
                     <h4 style="color: var(--primary); margin-top: 30px;">Más Servicios</h4>
                     <ul class="sidebar-list" id="sidebarList"></ul>
@@ -1958,7 +1940,7 @@
         </div>
     </div>
 
-    <a href="https://wa.me/51925209799" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/51922548056" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Escribir por WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -1969,13 +1951,16 @@
             const navLinks = document.querySelectorAll('.nav-link-trigger');
             const sections = document.querySelectorAll('.page-section');
             const menuLinks = document.querySelectorAll('.main-header .nav-link');
+            const homeFooter = document.getElementById('homeFooter');
 
             function navigateTo(targetId) {
-                sections.forEach(sec => sec.classList.add('section-hidden'));
-                const targetSection = document.querySelector(targetId);
-                if (targetSection) {
-                    targetSection.classList.remove('section-hidden');
-                }
+                const targetSection = document.getElementById(targetId.slice(1));
+                if (!targetSection?.classList.contains('page-section')) return;
+
+                sections.forEach(section => {
+                    section.classList.toggle('section-hidden', section !== targetSection);
+                });
+                homeFooter.hidden = targetId !== '#inicio';
                 menuLinks.forEach(link => {
                     link.classList.remove('active');
                     if (link.getAttribute('href') === targetId) {
@@ -1998,6 +1983,10 @@
                     const targetId = link.getAttribute('href');
                     if (targetId && targetId.startsWith('#')) {
                         navigateTo(targetId);
+                        const serviceFilter = link.dataset.serviceFilter;
+                        if (serviceFilter) {
+                            document.querySelector(`.tab-btn[data-filter="${serviceFilter}"]`)?.click();
+                        }
                     }
                 });
             });
@@ -2062,7 +2051,7 @@
                         <div class="prod-content">
                             <span class="prod-cat">ANDRE SAC</span>
                             <h3 class="prod-title">${prod.name}</h3>
-                            <a href="https://wa.me/51925209799?text=Hola%20Andre%20SAC,%20me%20interesa%20pedir:%20${encodeURIComponent(prod.name)}" target="_blank" class="btn-ws-simple">
+                            <a href="https://wa.me/51922548056?text=Hola%20Andre%20SAC,%20me%20interesa%20pedir:%20${encodeURIComponent(prod.name)}" target="_blank" rel="noopener" class="btn-ws-simple">
                                 <i class="fab fa-whatsapp"></i> PEDIR
                             </a>
                         </div>
@@ -2179,7 +2168,6 @@
                         grid.appendChild(item);
                     }
                 });
-                attachLightboxEvents(); // Re-attach events for new elements
             }
 
             tabs.forEach(btn => {
@@ -2197,19 +2185,18 @@
             const lightboxImg = document.getElementById('lightboxImg');
             const lightboxClose = document.getElementById('lightboxClose');
 
-            function attachLightboxEvents() {
-                document.querySelectorAll('.zoom-trigger').forEach(img => {
-                    img.addEventListener('click', (e) => {
-                        e.stopPropagation(); // Avoid triggering card events
-                        lightboxImg.src = e.target.src;
-                        lightbox.classList.add('active');
-                        document.body.style.overflow = 'hidden';
-                    });
-                });
-            }
+            document.getElementById('mainContent').addEventListener('click', (event) => {
+                const trigger = event.target.closest('.zoom-trigger');
+                if (!trigger) return;
 
-            // Inicializar Lightbox para items estáticos (Proyectos)
-            attachLightboxEvents();
+                const photo = trigger.matches('img') ? trigger : trigger.querySelector('img');
+                if (!photo) return;
+
+                lightboxImg.src = photo.currentSrc || photo.src;
+                lightboxImg.alt = photo.alt;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
 
             lightboxClose.addEventListener('click', () => {
                 lightbox.classList.remove('active');
@@ -2330,10 +2317,17 @@
             });
 
             // Contact Form
-            document.getElementById('contactForm').addEventListener('submit', (e) => {
-                e.preventDefault();
-                alert('Mensaje enviado correctamente. Nos pondremos en contacto pronto.');
-                e.target.reset();
+            document.getElementById('contactForm').addEventListener('submit', (event) => {
+                event.preventDefault();
+                const form = new FormData(event.currentTarget);
+                const message = [
+                    'Hola, Andre SAC. Quisiera solicitar una cotización.',
+                    `Nombre: ${form.get('nombre')}`,
+                    `Correo: ${form.get('correo')}`,
+                    `Celular: ${form.get('celular')}`,
+                    `Proyecto: ${form.get('proyecto')}`,
+                ].join('\n');
+                window.open(`https://wa.me/51922548056?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
             });
         });
     </script>
