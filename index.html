@@ -914,49 +914,22 @@
             transition: 0.6s;
         }
 
+        .port-item { padding: 0; border: 0; }
         .port-overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 35, 90, 0.9);
+            inset: auto 0 0;
+            padding: 30px 16px 14px;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: 0.4s;
-            transform: translateY(20px);
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            color: white;
+            background: linear-gradient(transparent, rgba(4,18,35,.92));
+            text-align: left;
         }
-
-        .port-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .port-item:hover .port-overlay {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .zoom-btn {
-            width: 50px;
-            height: 50px;
-            background: var(--white);
-            color: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            margin-top: 15px;
-            transition: 0.3s;
-        }
-
-        .zoom-btn:hover {
-            background: var(--accent);
-            color: var(--white);
-        }
+        .port-overlay strong { font-size: 18px; }
+        .port-overlay span { white-space: nowrap; }
+        .port-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
         /* =========================================
            8. TIENDA MEJORADA (SEARCH + GRID)
@@ -1543,7 +1516,7 @@
 <body>
 
     <div class="lightbox" id="lightbox">
-        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar foto">&times;</button>
         <img src="" alt="Ampliada" class="lightbox-img" id="lightboxImg">
     </div>
 
@@ -1592,7 +1565,7 @@
         <section id="inicio" class="page-section fade-in">
             <div class="hero-section">
                 <div class="hero-slide active"
-                    style="background-image: url('https://images.unsplash.com/photo-1556912173-3db996e7c3ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');">
+                    style="background-image: url('mampara_local_comercial.jpg');">
                     <div class="container">
                         <div class="hero-content">
                             <span class="hero-subtitle">TRUJILLO - PERÚ</span>
@@ -1609,7 +1582,7 @@
                     </div>
                 </div>
                 <div class="hero-slide"
-                    style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');">
+                    style="background-image: url('ventana_batiente.png');">
                     <div class="container">
                         <div class="hero-content">
                             <span class="hero-subtitle">SOLUCIONES INTEGRALES</span>
@@ -1624,8 +1597,8 @@
                     </div>
                 </div>
                 <div class="slider-arrow">
-                    <button class="arrow-btn" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
-                    <button class="arrow-btn" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+                    <button class="arrow-btn" id="prevSlide" aria-label="Imagen anterior"><i class="fas fa-chevron-left"></i></button>
+                    <button class="arrow-btn" id="nextSlide" aria-label="Imagen siguiente"><i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
         </section>
@@ -1712,7 +1685,7 @@
             <div class="container">
                 <div class="section-title centered text-center">
                     <span class="sub">GALERÍA</span>
-                    <h2>Proyectos Recientes</h2>
+                    <h2>Galería de vidrio y aluminio</h2>
                 </div>
 
                 <div class="filter-nav">
@@ -1722,49 +1695,30 @@
                 </div>
 
                 <div class="port-grid" id="portfolioGrid">
-                    <div class="port-item zoom-trigger" data-cat="residencial">
-                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600"
-                            alt="Puerta Ducha">
-                        <div class="port-overlay">
-                            <h4 class="text-white">Puerta de Ducha</h4>
-                            <div class="zoom-btn"><i class="fas fa-search-plus"></i></div>
-                        </div>
-                    </div>
-                    <div class="port-item zoom-trigger" data-cat="comercial">
-                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600" alt="Oficinas">
-                        <div class="port-overlay">
-                            <h4 class="text-white">Oficinas</h4>
-                            <div class="zoom-btn"><i class="fas fa-search-plus"></i></div>
-                        </div>
-                    </div>
-                    <div class="port-item zoom-trigger" data-cat="residencial">
-                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600" alt="Barandas">
-                        <div class="port-overlay">
-                            <h4 class="text-white">Barandas</h4>
-                            <div class="zoom-btn"><i class="fas fa-search-plus"></i></div>
-                        </div>
-                    </div>
-                    <div class="port-item zoom-trigger" data-cat="comercial">
-                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600" alt="Fachada">
-                        <div class="port-overlay">
-                            <h4 class="text-white">Fachadas</h4>
-                            <div class="zoom-btn"><i class="fas fa-search-plus"></i></div>
-                        </div>
-                    </div>
-                    <div class="port-item zoom-trigger" data-cat="residencial">
-                        <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=600" alt="Ingreso">
-                        <div class="port-overlay">
-                            <h4 class="text-white">Ingreso Principal</h4>
-                            <div class="zoom-btn"><i class="fas fa-search-plus"></i></div>
-                        </div>
-                    </div>
-                    <div class="port-item zoom-trigger" data-cat="residencial">
-                        <img src="https://images.unsplash.com/photo-1505691938895-1758d7bab016?w=600" alt="Espejos">
-                        <div class="port-overlay">
-                            <h4 class="text-white">Espejos</h4>
-                            <div class="zoom-btn"><i class="fas fa-search-plus"></i></div>
-                        </div>
-                    </div>
+                    <button type="button" class="port-item zoom-trigger" data-cat="residencial" aria-label="Ampliar: Puerta de ducha">
+                        <img src="puerta_ducha_vidrio.jpg" alt="Puerta de ducha" loading="lazy">
+                        <span class="port-overlay"><strong>Puerta de ducha</strong><span>Ampliar foto</span></span>
+                    </button>
+                    <button type="button" class="port-item zoom-trigger" data-cat="comercial" aria-label="Ampliar: Divisiones de oficina">
+                        <img src="mampara_oficina.jpg" alt="Divisiones de oficina" loading="lazy">
+                        <span class="port-overlay"><strong>Divisiones de oficina</strong><span>Ampliar foto</span></span>
+                    </button>
+                    <button type="button" class="port-item zoom-trigger" data-cat="residencial" aria-label="Ampliar: Puerta de patio">
+                        <img src="puerta_patio_vidrio.webp" alt="Puerta de patio" loading="lazy">
+                        <span class="port-overlay"><strong>Puerta de patio</strong><span>Ampliar foto</span></span>
+                    </button>
+                    <button type="button" class="port-item zoom-trigger" data-cat="comercial" aria-label="Ampliar: Fachada comercial de vidrio">
+                        <img src="mampara_local_comercial.jpg" alt="Fachada comercial de vidrio" loading="lazy">
+                        <span class="port-overlay"><strong>Fachada comercial de vidrio</strong><span>Ampliar foto</span></span>
+                    </button>
+                    <button type="button" class="port-item zoom-trigger" data-cat="residencial" aria-label="Ampliar: Puerta de entrada">
+                        <img src="puerta_entrada_vidrio.jpg" alt="Puerta de entrada" loading="lazy">
+                        <span class="port-overlay"><strong>Puerta de entrada</strong><span>Ampliar foto</span></span>
+                    </button>
+                    <button type="button" class="port-item zoom-trigger" data-cat="residencial" aria-label="Ampliar: Mesa de comedor de vidrio">
+                        <img src="mesa_comedor_vidrio.jpg" alt="Mesa de comedor de vidrio" loading="lazy">
+                        <span class="port-overlay"><strong>Mesa de comedor de vidrio</strong><span>Ampliar foto</span></span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -1910,7 +1864,7 @@
                     <li><a href="#servicios" class="nav-link-trigger" data-service-filter="mamparas">Mamparas de Vidrio</a></li>
                     <li><a href="#servicios" class="nav-link-trigger" data-service-filter="ventanas">Ventanas System</a></li>
                     <li><a href="#servicios" class="nav-link-trigger" data-service-filter="puertas">Puertas de Ducha</a></li>
-                    <li><a href="#proyectos" class="nav-link-trigger">Barandas</a></li>
+                    <li><a href="#proyectos" class="nav-link-trigger">Fachadas de vidrio</a></li>
                 </ul>
             </div>
             <div class="footer-widget">
@@ -2025,7 +1979,7 @@
             const storeProducts = [
                               // VINILOS
                   { name: "Vinil Burbuja 8 mm", cat: "tienda", sub: "VINILOS", img: "vinil_burbuja_8mm.jpg" },
-                  { name: "Vinil Burbuja 10 mm", cat: "tienda", sub: "VINILOS", img: "vinil_burbuja_10mm.jpg" },
+                  { name: "Vinil Burbuja 10 mm", cat: "tienda", sub: "VINILOS", img: "vinil_burbuja_10mm.png" },
                   { name: "Vinil Magnético 90°", cat: "tienda", sub: "VINILOS", img: "vinil_magnetico_90.jpg" },
                   { name: "Vinil Magnético 135°", cat: "tienda", sub: "VINILOS", img: "vinil_magnetico_135.jpg" },
                   { name: "Vinil Magnético 180°", cat: "tienda", sub: "VINILOS", img: "vinil_magnetico_180.jpg" },
@@ -2033,7 +1987,7 @@
                   // HERRAMIENTAS
                   { name: "Wincha 5 metros", cat: "tienda", sub: "HERRAMIENTAS", img: "wincha_5m.jpg" },
                   { name: "Cortavidrio Toyo", cat: "tienda", sub: "HERRAMIENTAS", img: "cortavidrio_toyo.jpg" },
-                  { name: "Ventosa Doble de Aluminio", cat: "tienda", sub: "HERRAMIENTAS", img: "ventosa_doble_aluminio.jpg" },
+                  { name: "Ventosa Doble de Aluminio", cat: "tienda", sub: "HERRAMIENTAS", img: "ventosa_doble_aluminio.png" },
                   { name: "Pistola para Silicona", cat: "tienda", sub: "HERRAMIENTAS", img: "pistola_silicona.jpg" },
                 
                   // INSUMOS
@@ -2115,17 +2069,17 @@
                     { cat: 'ventanas', title: 'Ventanas de Seguridad', img: 'ventana_seguridad.png' },
                     { cat: 'ventanas', title: 'Ventanas de Techo', img: 'ventanas_techo.png' },
                     { cat: 'ventanas', title: 'Ventanas de Vidrio Laminado', img: 'ventana_laminado.jpg' },
-                    { cat: 'ventanas', title: 'Ventanas de Vidrio Templado', img: 'ventana_vidrio_templado.jpg' },
+                    { cat: 'ventanas', title: 'Ventanas de Vidrio Templado', img: 'ventana_vidrio_templado.jpg.jpeg' },
                     { cat: 'ventanas', title: 'Ventanas Decorativas', img: 'ventana_decorativa.jpg' },
-                    { cat: 'ventanas', title: 'Ventanas Fijas', img: 'ventana_fija.jpg' },
+                    { cat: 'ventanas', title: 'Ventanas Fijas', img: 'vetana_fija.jpg' },
                     { cat: 'ventanas', title: 'Ventanas Pivotantes', img: 'ventana_pivotante.jpg' },
                     { cat: 'ventanas', title: 'Ventanas Tipo Claraboya', img: 'ventanas_claraboyas.jpg' },
                     
                     /* ================= PUERTAS ================= */
-                    { cat: 'puertas', title: 'Puertas Plegables de Vidrio', img: 'puerta_plegable_vidrio.jpg' },
+                    { cat: 'puertas', title: 'Puertas Plegables de Vidrio', img: 'puerta_plegable_vidrio.webp' },
                     { cat: 'puertas', title: 'Puertas de Vidrio Templado', img: 'puerta_vidrio_templado.jpg' },
                     { cat: 'puertas', title: 'Puertas de Seguridad de Vidrio', img: 'puerta_seguridad_vidrio.jpg' },
-                    { cat: 'puertas', title: 'Puertas de Patio de Vidrio', img: 'puerta_patio_vidrio.jpg' },
+                    { cat: 'puertas', title: 'Puertas de Patio de Vidrio', img: 'puerta_patio_vidrio.webp' },
                     { cat: 'puertas', title: 'Puertas de Interior de Vidrio', img: 'puerta_interior_vidrio.jpg' },
                     { cat: 'puertas', title: 'Puertas de Entrada de Vidrio', img: 'puerta_entrada_vidrio.jpg' },
                     { cat: 'puertas', title: 'Puertas de Ducha de Vidrio', img: 'puerta_ducha_vidrio.jpg' },
@@ -2159,7 +2113,7 @@
                     { cat: 'mamparas', title: 'Mamparas de Vidrio Templado', img: 'mampara_vidrio_templado.jpg' },
                     { cat: 'mamparas', title: 'Mamparas de Vidrio para Locales Comerciales', img: 'mampara_local_comercial.jpg' },
                     { cat: 'mamparas', title: 'Mamparas de Vidrio para Hospitales', img: 'mamparas_hospitales.jpg' },
-                    { cat: 'mamparas', title: 'Mamparas de Vidrio para Gimnasios', img: 'mamparas_gimnasios.jpg' },
+                    { cat: 'mamparas', title: 'Mamparas de Vidrio para Gimnasios', img: 'mamparas_jimnacios.jpg' },
                     { cat: 'mamparas', title: 'Mamparas de Vidrio para Escuelas', img: 'mamparas_escuelas.jpg' },
                     { cat: 'mamparas', title: 'Mamparas de Oficina con Vidrio Laminado', img: 'mampara_oficina_laminado.jpg' },
                     { cat: 'mamparas', title: 'Mamparas de Ducha de Vidrio', img: 'mampara_ducha.jpg' },
@@ -2224,6 +2178,10 @@
                 lightboxImg.alt = photo.alt;
                 lightbox.classList.add('active');
                 document.body.style.overflow = 'hidden';
+            });
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && lightbox.classList.contains('active')) lightboxClose.click();
             });
 
             lightboxClose.addEventListener('click', () => {
