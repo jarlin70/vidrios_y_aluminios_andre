@@ -1415,7 +1415,7 @@
         }
 
         /* WhatsApp Flotante Mejorado */
-        .whatsapp-float {
+        .whatsapp-float, .facebook-float {
             position: fixed;
             bottom: 30px;
             right: 30px;
@@ -1430,6 +1430,14 @@
             justify-content: center;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
             z-index: 9999;
+        }
+
+        .facebook-float {
+            bottom: 107px;
+            background: #1877f2;
+        }
+
+        .whatsapp-float {
             animation: pulse 1.5s infinite;
         }
 
@@ -1942,6 +1950,7 @@
         </div>
     </div>
 
+    <a href="https://www.facebook.com/share/19BxE521sw/" target="_blank" rel="noopener noreferrer" class="facebook-float" aria-label="Abrir Facebook de Andre SAC"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
     <a href="https://wa.me/51922548056" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Escribir por WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
     <script>
