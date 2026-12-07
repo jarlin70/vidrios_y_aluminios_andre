@@ -336,17 +336,27 @@
         }
 
         .logo {
-            font-size: 24px;
-            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: -1px;
+            white-space: nowrap;
+            font-family: Exo, sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
         }
 
-        .logo i {
-            color: var(--accent);
-            margin-right: 10px;
-            font-size: 32px;
+        .logo svg {
+            width: 42px;
+            height: 42px;
+            flex: none;
+        }
+
+        .logo small {
+            font-size: 0.55em;
+            letter-spacing: 0.07em;
+            font-weight: 700;
         }
 
         .nav-menu {
@@ -1552,7 +1562,14 @@
 
     <header class="main-header" id="header">
         <div class="container d-flex justify-between header-wrap">
-            <a href="#inicio" class="logo nav-link-trigger"><i class="fas fa-layer-group"></i> ANDRE SAC</a>
+            <a href="#inicio" class="logo nav-link-trigger" aria-label="Andre SAC, ir a Inicio">
+                <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                    <path d="M5 37 21 6h7l15 31h-8L24.5 15 13 37Z" fill="#00235a"/>
+                    <path d="m17 36 7-14 4 8-3 6Z" fill="#86cedb"/>
+                    <path d="m7 41 24-8 2 4-26 8Z" fill="#f6a623"/>
+                </svg>
+                <span>ANDRE <small>SAC</small></span>
+            </a>
 
             <nav class="nav-menu d-flex" id="navMenu">
                 <a href="#inicio" class="nav-link nav-link-trigger active">Inicio</a>
